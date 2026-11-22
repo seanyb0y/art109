@@ -23,6 +23,27 @@ const CITY_WIDTH = 50000;
 const isDeeper = document.body.dataset.depth === "deeper";
 const isDeepest = document.body.dataset.depth === "deepest";
 
+const transientButton = document.getElementById("transient-button");
+
+if(transientButton){
+    function scheduleTransientButton(visible){
+        const delay = visible
+            ? 1000 + Math.random() * 2000
+            : 2000 + Math.random() * 5000;
+
+        window.setTimeout(() => {
+            transientButton.hidden = !visible;
+            scheduleTransientButton(!visible);
+        }, delay);
+    }
+
+    transientButton.addEventListener("click", () => {
+        window.location.assign("hidden-net.html");
+    });
+
+    scheduleTransientButton(false);
+}
+
 const camera = {
     x: 0
 };
@@ -159,6 +180,9 @@ const fragmentMessages = isDeeper
         "IT'S A TRAP",
         "UNREGULATED LAYER OF THE NETWORK",
         "THERE'S NO RULES HERE",
+        "FOLLOW THE SIGNAL",
+        "IT'S SO QUIET HERE",
+        "",
     ]
     : [
         "EVEN IN DIGITAL SPACE, THE RICH TAKE CONTROL. GRABBING TERRITORY FOR MONETIZATION",
